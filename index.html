@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1학년 선택과목 현황</title>
+<meta name="claude:search" content="1학년 10개 반 학생의 선택강좌 현황 페이지. 학생 한 명을 점 하나로 그린 과목별 분포, 반별 누적 막대와 인원 표를 보고, 과목별·반별 명단을 골라 보거나 학번과 이름으로 검색한다. 선택과목 수요조사 결과, 과목 선택 명단, 수강 신청 대시보드.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1715);--ink:light-dark(#14211e,#eaf0ee);--mut:light-dark(#5c6865,#9fb0ab);--line:light-dark(#e1e6e4,#2a3734);--soft:light-dark(#f2f5f4,#182421);
+--s0:light-dark(#1d5fa8,#4a8fd8);--s1:light-dark(#6fb0ee,#9ccaf6);--s2:light-dark(#04695a,#0f8a76);--s3:light-dark(#22a487,#5cc4ab);--s4:light-dark(#86d6bb,#b4ecd9);--s5:light-dark(#c2561a,#d96f30);--s6:light-dark(#f3a04f,#f9bb80);--s7:light-dark(#7452b0,#a08adb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;overflow-x:clip;word-break:keep-all;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.w{max-width:1200px;margin:auto;padding:0 28px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4.6vw,52px);line-height:1.16;font-weight:700;letter-spacing:-.03em}h2{font-size:clamp(25px,3vw,32px);line-height:1.25;font-weight:700;letter-spacing:-.025em}h3{font-size:22px;font-weight:700;letter-spacing:-.02em}
+section{padding:72px 0 0}.mut{color:var(--mut)}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}:focus-visible{outline:2px solid var(--s0);outline-offset:3px}
+i.d{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;flex:none}
+.seg{display:inline-flex;border-radius:12px;padding:4px;background:var(--soft)}
+.seg button{min-height:44px;padding:0 18px;border-radius:9px;font-weight:600;font-size:15px;color:var(--mut);transition:background .2s}.seg [aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px #0003}
+.head{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:end;margin-bottom:28px}.head p{margin-top:6px}
+@media(max-width:600px){.w{padding:0 18px}section{padding-top:52px}.seg button{padding:0 14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{header{print-color-adjust:exact;-webkit-print-color-adjust:exact}.st button,i.d,#heat button{print-color-adjust:exact;-webkit-print-color-adjust:exact}.seg,#copy,#q{display:none!important}section{padding-top:28px}.g,.row{break-inside:avoid}}
+</style></head><body>
+<style>
+header{color-scheme:dark;background:#13211e;color:#eef4f2;padding:60px 0 44px}
+header p{margin-top:16px;color:#a9bbb6;font-size:17px;max-width:60ch}
+#dots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin:44px -10px 0}
+#dots button{display:flex;flex-direction:column;justify-content:flex-end;text-align:left;padding:14px 10px 12px;border-radius:14px;transition:background .2s}
+#dots button:hover{background:#ffffff12}#dots :focus-visible{outline-color:#fff}
+.u{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;max-width:112px;direction:ltr}.u i{aspect-ratio:1;border-radius:50%}
+#dots b{font-size:32px;line-height:1.1;font-weight:700;letter-spacing:-.03em;margin-top:16px}#dots b small{font-size:15px;font-weight:500;margin-left:2px;letter-spacing:0}
+#dots span{font-size:15px;white-space:nowrap}#dots em{font-style:normal;font-size:14px;color:#a9bbb6}
+@media(max-width:900px){#dots{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:20px}}
+@media(max-width:600px){header{padding:40px 0 28px}#dots{margin-top:28px;gap:14px 0}#dots button{padding:8px}.u{gap:3px}#dots b{font-size:26px;margin-top:10px}#dots span{font-size:14px;letter-spacing:-.03em}}
+</style>
+<header><div class="w"><h1 id="ttl"></h1><p id="sub"></p><div id="dots"></div></div></header>
+<main class="w">
+<style>
+#leg{display:flex;flex-wrap:wrap;gap:8px 32px;margin-bottom:20px;font-size:15px}#leg div{display:flex;flex-wrap:wrap;gap:4px 14px}#leg span{display:flex;align-items:center}
+.row{display:grid;grid-template-columns:3.2em minmax(0,1fr) 3em;gap:10px;align-items:center;margin-bottom:10px}
+.row>button{font-weight:700;min-height:42px;text-align:left}.row>button:hover{text-decoration:underline;text-underline-offset:4px}.row>span{color:var(--mut);font-size:15px;text-align:right}
+.st{display:flex;gap:2px;height:42px;border-radius:0 8px 8px 0;overflow:hidden}.st button{font-weight:600;font-size:15px;color:#0f1a18;transition:opacity .15s}.st .l{color:light-dark(#fff,#0f1a18)}
+.st:hover button:not(:hover){opacity:.4}.st button:focus-visible{outline-offset:-4px;outline-color:currentColor}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}
+#heat th,#heat td{padding:2px;text-align:center;font-size:15px}#heat th{font-weight:600;padding:8px 4px}#heat th.name{text-align:left;white-space:nowrap;position:sticky;left:0;background:var(--bg);padding-right:12px}
+#heat td button{width:100%;min-width:42px;min-height:44px;border-radius:6px;font-weight:600}#heat td button:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:10px;font-size:14px;max-width:250px;display:none}
+</style>
+<section><div class="head"><div><h2>반별로 무엇을 선택했나</h2><p class="mut">숫자는 학생 수, 칸을 누르면 해당 학생을 볼 수 있습니다</p></div><div class="seg" id="mode"><button id="m0" data-m="bar">막대 차트</button><button id="m1" data-m="heat">인원 표</button></div></div>
+<div id="bars"><div id="leg"></div><div id="rows"></div></div><div class="scroll" id="heat"></div></section>
+<style>
+#body{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;align-items:start}#body.one{grid-template-columns:minmax(0,1fr)}
+#chips{display:grid;gap:2px;position:sticky;top:20px}#chips button{display:flex;align-items:center;min-height:46px;padding:0 14px;border-radius:10px;text-align:left;transition:background .15s}#chips button:hover{background:var(--soft)}#chips small{margin-left:auto;padding-left:10px;font-size:14px;color:var(--mut)}
+#chips [aria-pressed=true]{background:var(--ink)!important;color:var(--bg);font-weight:600}#chips [aria-pressed=true] small{color:inherit}
+#q{width:100%;max-width:380px;height:50px;padding:0 18px;border:1px solid var(--mut);border-radius:12px;background:var(--bg);font-size:16px;margin-bottom:18px}
+#cap{display:flex;gap:16px;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:2px solid var(--ink)}#copy{min-height:44px;padding:0 16px;border-radius:10px;background:var(--soft);font-weight:600;font-size:15px;white-space:nowrap}
+.g{display:grid;grid-template-columns:9.6em minmax(0,1fr);gap:4px 16px;padding:13px 0;border-bottom:1px solid var(--line)}.g>div:first-child{display:flex;align-items:center;align-self:start;min-height:32px;font-weight:600}
+.g .n{margin-left:7px;font-weight:400;color:var(--mut)}
+.p{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:2px 10px}.p span{min-height:32px;display:flex;align-items:center;gap:8px;white-space:nowrap}.p small{font-size:13px;color:var(--mut)}.p .hit{background:color-mix(in oklab,var(--s6) 32%,var(--bg));border-radius:7px;padding-left:7px;margin-left:-7px}
+#all th{text-align:left;font-size:14px;color:var(--mut);font-weight:500}#all th,#all td{padding:10px 8px 10px 0;border-bottom:1px solid var(--line)}
+footer{margin-top:72px;padding:22px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+@media(max-width:820px){#body{grid-template-columns:minmax(0,1fr);gap:26px}#chips{display:flex;flex-wrap:wrap;gap:8px;position:static}#chips button{background:var(--soft);min-height:44px}#chips small{padding-left:7px}}
+@media(max-width:600px){.g{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:2.6em minmax(0,1fr);gap:8px}.row>span{display:none}#all{font-size:15px}}
+</style>
+<section id="list"><div class="head"><div><h2>학생 명단</h2><p class="mut">과목이나 반을 골라 명단을 확인하세요</p></div><div class="seg" id="view"><button id="v0" data-v="sub">과목별</button><button id="v1" data-v="cls">반별</button><button id="v2" data-v="all">전체 검색</button></div></div>
+<div id="body"><div id="chips"></div><div><input id="q" type="search" placeholder="이름, 학번, 과목 검색" aria-label="이름, 학번, 과목 검색" autocomplete="off">
+<div id="cap"><h3 id="ct" aria-live="polite"></h3><button id="copy">명단 복사</button></div><div id="out"></div></div></div></section>
+<footer>학생 이름과 학번이 포함된 자료입니다. 공유할 때 주의해 주세요.</footer>
+</main><div id="tip" role="status"></div>
+<script>{
+// [학번, 이름, 선택강좌명]
+const D=[
+[10101, "강도현", "확률과 통계"],
+[10102, "김민서", "경제"],
+[10103, "김정우", "확률과 통계"],
+[10104, "김채원", "생명과학Ⅰ"],
+[10105, "김하린", "생명과학Ⅰ"],
+[10106, "류정우", "정보"],
+[10107, "박민준", "물리학Ⅰ"],
+[10108, "서시현", "생명과학Ⅰ"],
+[10109, "서하린", "미적분"],
+[10110, "송예린", "경제"],
+[10111, "신태윤", "경제"],
+[10112, "안유준", "정보"],
+[10113, "전서현", "사회·문화"],
+[10114, "정건우", "확률과 통계"],
+[10115, "조지유", "사회·문화"],
+[10116, "최예은", "정보"],
+[10117, "최하윤", "확률과 통계"],
+[10118, "허준서", "사회·문화"],
+[10119, "홍하준", "정보"],
+[10201, "고서진", "정보"],
+[10202, "권서준", "사회·문화"],
+[10203, "권지유", "사회·문화"],
+[10204, "박지호", "화학Ⅰ"],
+[10205, "백서현", "생명과학Ⅰ"],
+[10206, "백수빈", "생명과학Ⅰ"],
+[10207, "송민서", "미적분"],
+[10208, "신서진", "미적분"],
+[10209, "안연우", "물리학Ⅰ"],
+[10210, "안태윤", "정보"],
+[10211, "양수아", "정보"],
+[10212, "양주원", "경제"],
+[10213, "오예은", "화학Ⅰ"],
+[10214, "오은서", "생명과학Ⅰ"],
+[10215, "윤지원", "정보"],
+[10216, "이예준", "정보"],
+[10217, "이지아", "정보"],
+[10218, "장지아", "사회·문화"],
+[10219, "한하린", "미적분"],
+[10220, "황지유", "생명과학Ⅰ"],
+[10301, "김민준", "경제"],
+[10302, "김태윤", "물리학Ⅰ"],
+[10303, "박다은", "미적분"],
+[10304, "박정우", "경제"],
+[10305, "박지호", "정보"],
+[10306, "백예은", "물리학Ⅰ"],
+[10307, "양시현", "화학Ⅰ"],
+[10308, "윤준우", "정보"],
+[10309, "이도현", "물리학Ⅰ"],
+[10310, "이은우", "생명과학Ⅰ"],
+[10311, "임민준", "확률과 통계"],
+[10312, "임서진", "사회·문화"],
+[10313, "임시윤", "물리학Ⅰ"],
+[10314, "정주원", "물리학Ⅰ"],
+[10315, "한주원", "생명과학Ⅰ"],
+[10316, "허지아", "사회·문화"],
+[10317, "홍도윤", "사회·문화"],
+[10318, "홍지우", "물리학Ⅰ"],
+[10319, "황윤서", "화학Ⅰ"],
+[10320, "황하준", "사회·문화"],
+[10401, "김서준", "미적분"],
+[10402, "김선우", "화학Ⅰ"],
+[10403, "김예준", "물리학Ⅰ"],
+[10404, "류수빈", "미적분"],
+[10405, "박하린", "미적분"],
+[10406, "백시우", "정보"],
+[10407, "서승우", "화학Ⅰ"],
+[10408, "송서현", "정보"],
+[10409, "신지아", "미적분"],
+[10410, "안연우", "물리학Ⅰ"],
+[10411, "이은우", "화학Ⅰ"],
+[10412, "이준우", "물리학Ⅰ"],
+[10413, "정준서", "물리학Ⅰ"],
+[10414, "정태윤", "물리학Ⅰ"],
+[10415, "최정우", "사회·문화"],
+[10416, "최지호", "생명과학Ⅰ"],
+[10417, "최하린", "사회·문화"],
+[10418, "한유나", "사회·문화"],
+[10419, "홍현우", "확률과 통계"],
+[10501, "권윤서", "화학Ⅰ"],
+[10502, "김건우", "확률과 통계"],
+[10503, "김수빈", "생명과학Ⅰ"],
+[10504, "김승우", "화학Ⅰ"],
+[10505, "김하윤", "생명과학Ⅰ"],
+[10506, "문현우", "생명과학Ⅰ"],
+[10507, "박민준", "물리학Ⅰ"],
+[10508, "박승우", "확률과 통계"],
+[10509, "서준서", "생명과학Ⅰ"],
+[10510, "송소율", "확률과 통계"],
+[10511, "안하린", "사회·문화"],
+[10512, "양서윤", "물리학Ⅰ"],
+[10513, "오정우", "확률과 통계"],
+[10514, "윤소율", "미적분"],
+[10515, "윤채원", "경제"],
+[10516, "이건우", "물리학Ⅰ"],
+[10517, "정서윤", "확률과 통계"],
+[10518, "최서윤", "경제"],
+[10519, "최수빈", "생명과학Ⅰ"],
+[10520, "한서윤", "확률과 통계"],
+[10601, "고태윤", "경제"],
+[10602, "김민준", "생명과학Ⅰ"],
+[10603, "김수아", "사회·문화"],
+[10604, "김연우", "생명과학Ⅰ"],
+[10605, "김예준", "경제"],
+[10606, "김주원", "미적분"],
+[10607, "김하은", "사회·문화"],
+[10608, "박유준", "미적분"],
+[10609, "박지유", "생명과학Ⅰ"],
+[10610, "백서현", "경제"],
+[10611, "손예린", "생명과학Ⅰ"],
+[10612, "손지호", "확률과 통계"],
+[10613, "송건우", "생명과학Ⅰ"],
+[10614, "윤준서", "사회·문화"],
+[10615, "이유나", "경제"],
+[10616, "최서연", "미적분"],
+[10617, "최유나", "경제"],
+[10618, "최준서", "화학Ⅰ"],
+[10619, "한유나", "미적분"],
+[10620, "한은우", "확률과 통계"],
+[10701, "강하은", "미적분"],
+[10702, "김도윤", "생명과학Ⅰ"],
+[10703, "문태윤", "정보"],
+[10704, "박서준", "사회·문화"],
+[10705, "박준서", "생명과학Ⅰ"],
+[10706, "박준우", "경제"],
+[10707, "안연우", "물리학Ⅰ"],
+[10708, "양은서", "확률과 통계"],
+[10709, "윤선우", "물리학Ⅰ"],
+[10710, "윤예서", "미적분"],
+[10711, "이건우", "생명과학Ⅰ"],
+[10712, "이서윤", "경제"],
+[10713, "이수빈", "경제"],
+[10714, "장시윤", "미적분"],
+[10715, "정유나", "미적분"],
+[10716, "최서준", "화학Ⅰ"],
+[10717, "홍지호", "정보"],
+[10718, "황서준", "미적분"],
+[10719, "황하린", "화학Ⅰ"],
+[10801, "고승우", "확률과 통계"],
+[10802, "김민재", "미적분"],
+[10803, "남연우", "화학Ⅰ"],
+[10804, "박예린", "생명과학Ⅰ"],
+[10805, "박지후", "미적분"],
+[10806, "박현우", "사회·문화"],
+[10807, "배유준", "사회·문화"],
+[10808, "백우진", "물리학Ⅰ"],
+[10809, "서민준", "확률과 통계"],
+[10810, "손시윤", "확률과 통계"],
+[10811, "신준우", "물리학Ⅰ"],
+[10812, "안지아", "사회·문화"],
+[10813, "윤준우", "경제"],
+[10814, "이민재", "생명과학Ⅰ"],
+[10815, "이우진", "생명과학Ⅰ"],
+[10816, "이하준", "미적분"],
+[10817, "정수빈", "화학Ⅰ"],
+[10818, "정승우", "물리학Ⅰ"],
+[10819, "최우진", "생명과학Ⅰ"],
+[10820, "최지우", "생명과학Ⅰ"],
+[10821, "황가은", "생명과학Ⅰ"],
+[10901, "고민준", "정보"],
+[10902, "김서윤", "확률과 통계"],
+[10903, "김우진", "확률과 통계"],
+[10904, "김지민", "사회·문화"],
+[10905, "김지호", "생명과학Ⅰ"],
+[10906, "박지후", "생명과학Ⅰ"],
+[10907, "백태윤", "확률과 통계"],
+[10908, "신예서", "경제"],
+[10909, "오은우", "정보"],
+[10910, "이도현", "정보"],
+[10911, "이서연", "확률과 통계"],
+[10912, "이선우", "화학Ⅰ"],
+[10913, "전서현", "경제"],
+[10914, "전태윤", "정보"],
+[10915, "정준서", "경제"],
+[10916, "최소율", "확률과 통계"],
+[10917, "최하윤", "확률과 통계"],
+[10918, "허수빈", "확률과 통계"],
+[10919, "황서연", "정보"],
+[10920, "황준우", "생명과학Ⅰ"],
+[11001, "남지후", "물리학Ⅰ"],
+[11002, "류선우", "생명과학Ⅰ"],
+[11003, "배건우", "화학Ⅰ"],
+[11004, "송예서", "경제"],
+[11005, "안현우", "물리학Ⅰ"],
+[11006, "양다은", "확률과 통계"],
+[11007, "양민서", "생명과학Ⅰ"],
+[11008, "이준우", "생명과학Ⅰ"],
+[11009, "이지민", "정보"],
+[11010, "이지우", "사회·문화"],
+[11011, "임도현", "사회·문화"],
+[11012, "임지유", "미적분"],
+[11013, "장예은", "경제"],
+[11014, "장윤서", "사회·문화"],
+[11015, "정유준", "경제"],
+[11016, "정지호", "확률과 통계"],
+[11017, "조지민", "정보"],
+[11018, "최가은", "화학Ⅰ"],
+[11019, "최윤서", "사회·문화"],
+[11020, "한민서", "경제"]];
+const S=['미적분','확률과 통계','물리학Ⅰ','화학Ⅰ','생명과학Ⅰ','경제','사회·문화','정보'];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const R=D.map(([id,name,sub])=>({id,name,sub,c:Math.floor(id/100)%100}));
+const C=[...new Set(R.map(r=>r.c))].sort((a,b)=>a-b);
+const n=(c,s)=>R.filter(r=>(c==null||r.c===c)&&(s==null||r.sub===s)).length;
+const col=s=>`var(--s${S.indexOf(s)})`,dot=s=>`<i class="d" style="background:${col(s)}"></i>`,pct=(a,b)=>(a/b*100).toFixed(1)+'%';
+let st={mode:'bar',view:'sub',sub:null,cls:C[0],hit:null,q:''};
+const T=S.map(s=>[s,n(null,s)]).sort((a,b)=>b[1]-a[1]),top=T[0],low=T[T.length-1];st.sub=top[0];
+$('ttl').innerHTML=`${R.length}명 중 ${top[1]}명이<br>${top[0]}을 골랐습니다`.replace(/ /g,' ');
+$('sub').textContent=`1학년 ${C.length}개 반의 선택과목 현황입니다. 점 하나가 학생 한 명이고, ${low[0]} 선택자가 ${low[1]}명으로 가장 적습니다.`;
+$('dots').innerHTML=T.map(([s,k])=>`<button data-s="${s}" aria-label="${s} ${k}명, 명단 보기"><div class="u">${'<i></i>'.repeat((5-k%5)%5)}${`<i style="background:${col(s)}"></i>`.repeat(k)}</div><b>${k}<small>명</small></b><span>${s}</span><em>${pct(k,R.length)}</em></button>`).join('');
+const G=[['수학',0,2],['과학',2,5],['사회',5,7],['정보',7,8]];
+$('leg').innerHTML=G.map(([g,a,b])=>`<div>${S.slice(a,b).map(s=>`<span>${dot(s)}${s}</span>`).join('')}</div>`).join('');
+const dark=['미적분','물리학Ⅰ','경제','정보'];
+const mx=Math.max(...C.map(c=>n(c)));
+$('rows').innerHTML=C.map(c=>`<div class="row"><button data-c="${c}" aria-label="${c}반 명단 보기">${c}반</button><div class="st" style="width:${n(c)/mx*100}%">${S.map(s=>{const k=n(c,s);return k?`<button data-c="${c}" data-s="${s}" aria-label="${c}반 ${s} ${k}명" style="flex:${k} 1 0;background:${col(s)}" class="${dark.includes(s)?'l':''}">${k}</button>`:''}).join('')}</div><span>${n(c)}명</span></div>`).join('');
+const hm=Math.max(...C.flatMap(c=>S.map(s=>n(c,s))));
+$('heat').innerHTML=`<table><thead><tr><th class="name">과목</th>${C.map(c=>`<th>${c}반</th>`).join('')}<th>합계</th></tr></thead><tbody>${S.map(s=>`<tr><th class="name" scope="row">${s}</th>${C.map(c=>{const k=n(c,s);return `<td><button data-c="${c}" data-s="${s}" aria-label="${c}반 ${s} ${k}명" style="background:color-mix(in oklab,var(--s3) ${k/hm*75}%,var(--soft))">${k}</button></td>`}).join('')}<td><b>${n(null,s)}</b></td></tr>`).join('')}<tr><th class="name" scope="row">합계</th>${C.map(c=>`<td><b>${n(c)}</b></td>`).join('')}<td><b>${R.length}</b></td></tr></tbody></table>`;
+const ppl=a=>`<div class="p">${a.map(r=>`<span class="${st.hit===r.c+r.sub?'hit':''}"><small>${r.id}</small>${esc(r.name)}</span>`).join('')||'<span class="mut">없음</span>'}</div>`;
+let cur=[];
+function draw(){
+ for(const b of $('mode').children)b.setAttribute('aria-pressed',b.dataset.m===st.mode);
+ for(const b of $('view').children)b.setAttribute('aria-pressed',b.dataset.v===st.view);
+ $('bars').hidden=st.mode!=='bar';$('heat').hidden=st.mode!=='heat';
+ const v=st.view;$('body').className=v==='all'?'one':'';$('chips').hidden=v==='all';$('chips').style.display=v==='all'?'none':'';$('q').hidden=v!=='all';if($('q').value!==st.q)$('q').value=st.q;
+ if(v==='sub'){
+  $('chips').innerHTML=S.map(s=>`<button data-pick="${s}" aria-pressed="${s===st.sub}">${dot(s)}${s}<small>${n(null,s)}</small></button>`).join('');
+  cur=R.filter(r=>r.sub===st.sub);$('ct').textContent=`${st.sub} ${cur.length}명`;
+  $('out').innerHTML=C.map(c=>{const a=cur.filter(r=>r.c===c);return `<div class="g"><div>${c}반<span class="n">${a.length}명</span></div>${ppl(a)}</div>`}).join('');
+ }else if(v==='cls'){
+  $('chips').innerHTML=C.map(c=>`<button data-pick="${c}" aria-pressed="${c===st.cls}">${c}반<small>${n(c)}</small></button>`).join('');
+  cur=R.filter(r=>r.c===st.cls);$('ct').textContent=`${st.cls}반 ${cur.length}명`;
+  $('out').innerHTML=S.map(s=>{const a=cur.filter(r=>r.sub===s);return `<div class="g"><div>${dot(s)}<span>${s}<span class="n">${a.length}명</span></span></div>${ppl(a)}</div>`}).join('');
+ }else{
+  const k=st.q.normalize('NFC').trim();cur=R.filter(r=>!k||(r.id+' '+r.name+' '+r.sub).includes(k));
+  $('ct').textContent=k?`검색 결과 ${cur.length}명`:`전체 ${cur.length}명`;
+  $('out').innerHTML=cur.length?`<table id="all"><thead><tr><th>학번</th><th>이름</th><th>반</th><th>선택과목</th></tr></thead><tbody>${cur.map(r=>`<tr><td>${r.id}</td><td>${esc(r.name)}</td><td>${r.c}반</td><td>${dot(r.sub)}${r.sub}</td></tr>`).join('')}</tbody></table>`:'<p class="mut">일치하는 학생이 없습니다. 이름이나 학번 일부만 입력해 보세요.</p>';
+ }
+}
+const set=o=>{Object.assign(st,{hit:null},o);draw();window.claude?.hot?.snapshot?.(()=>st)};
+const go=()=>$('list').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.m)set({mode:d.m,hit:st.hit});else if(d.v)set({view:d.v});
+ else if(d.pick)set(st.view==='sub'?{sub:d.pick}:{cls:+d.pick});
+ else if(d.c){set({view:'cls',cls:+d.c,hit:d.s?+d.c+d.s:null});go()}
+ else if(d.s){set({view:'sub',sub:d.s});go()}
+});
+$('q').addEventListener('input',e=>{if(!e.isComposing||e.target.value)set({q:e.target.value})});
+$('copy').addEventListener('click',async()=>{const t=['학번\t이름\t반\t선택과목',...cur.map(r=>[r.id,r.name,r.c+'반',r.sub].join('\t'))].join('\n');let m='복사됨';try{await navigator.clipboard.writeText(t)}catch{m='복사할 수 없음'}$('copy').textContent=m;setTimeout(()=>$('copy').textContent='명단 복사',1600)});
+const tip=$('tip'),show=(b,x,y)=>{const c=+b.dataset.c,s=b.dataset.s,k=n(c,s);tip.textContent=`${c}반 ${s} ${k}명 (반의 ${pct(k,n(c))})`;tip.style.display='block';tip.style.left=Math.max(8,Math.min(x+12,innerWidth-tip.offsetWidth-8))+'px';tip.style.top=Math.max(8,y-tip.offsetHeight-12)+'px'};
+const cell=e=>e.target.closest?.('[data-c][data-s]');
+document.addEventListener('pointermove',e=>{const b=cell(e);b&&e.pointerType!=='touch'?show(b,e.clientX,e.clientY):tip.style.display='none'});
+document.addEventListener('focusin',e=>{const b=cell(e);if(b&&b.matches(':focus-visible')){const r=b.getBoundingClientRect();show(b,r.left,r.top)}});
+document.addEventListener('focusout',()=>tip.style.display='none');addEventListener('scroll',()=>tip.style.display='none',true);
+const boot=d=>{if(d&&d.view)Object.assign(st,d);draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}</script></body></html>
